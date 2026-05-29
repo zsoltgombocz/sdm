@@ -25,22 +25,10 @@ WORKDIR ${OMP_HOME}
 
 RUN curl -L \
     "https://github.com/openmultiplayer/open.mp/releases/download/v${OMP_VERSION}/open.mp-linux-${OMP_ARCH}.tar.gz" \
-    -o /tmp/openmp.tar.gz \
-    && tar -xzf /tmp/openmp.tar.gz -C ${OMP_HOME} --strip-components=1 \
-    && rm /tmp/openmp.tar.gz \
-    && chmod +x ${OMP_HOME}/omp-server \
-    && mkdir -p ${OMP_HOME}/plugins \
-    && curl -L "https://github.com/pBlueG/SA-MP-MySQL/releases/download/R41-4/mysql-R41-4-Debian-static.tar.gz" \
-        | tar -xzf - -C /tmp \
-    && cp /tmp/mysql-R41-4-Debian/plugins/mysql.so ${OMP_HOME}/plugins/ \
-    && cp /tmp/mysql-R41-4-Debian/log-core.so ${OMP_HOME}/ \
-    && curl -L "https://github.com/samp-incognito/samp-streamer-plugin/releases/download/v2.9.6/samp-streamer-plugin-2.9.6.zip" \
-        -o /tmp/streamer.zip \
-    && unzip -j /tmp/streamer.zip "plugins/streamer.so" -d ${OMP_HOME}/plugins/ \
-    && curl -L "https://github.com/Y-Less/sscanf/releases/download/v2.13.8/sscanf-2.13.8-linux.tar.gz" \
-        | tar -xzf - -C /tmp \
-    && cp /tmp/plugins/sscanf.so ${OMP_HOME}/plugins/ \
-    && rm -rf /tmp/mysql-R41-4-Debian /tmp/streamer.zip /tmp/plugins
+    -o /tmp/openmp.tar.gz
+RUN tar -xzf /tmp/openmp.tar.gz -C ${OMP_HOME} --strip-components=1
+RUN rm /tmp/openmp.tar.gz
+RUN chmod +x ${OMP_HOME}/omp-server
 
 COPY --chown=openmp:openmp . ${OMP_HOME}
 
