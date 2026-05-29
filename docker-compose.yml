@@ -1,0 +1,24 @@
+services:
+  openmp:
+    build: .
+    ports:
+      - "7777:7777/tcp"
+      - "7777:7777/udp"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: dm
+      MARIADB_USER: openmp
+      MARIADB_PASSWORD: change_me
+      MARIADB_ROOT_PASSWORD: root_change_me
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    restart: unless-stopped
+
+volumes:
+  db_data:

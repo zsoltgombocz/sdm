@@ -1,0 +1,9 @@
+{
+  "pawn": {
+    "main_scripts": ["SDM"],
+    "legacy_plugins": ["mysql", "streamer", "sscanf"]
+  },
+  "network": {
+    "port": 7777
+  }
+}
